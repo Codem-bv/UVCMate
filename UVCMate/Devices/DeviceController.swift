@@ -15,6 +15,7 @@ final class DeviceController: ObservableObject {
     lazy var exposureMode = BitmapCaptureDeviceProperty(properties.exposureMode)
     lazy var exposureTime = NumberCaptureDeviceProperty(properties.exposureTime)
     lazy var gain = NumberCaptureDeviceProperty(properties.gain)
+    lazy var lowLight = BoolCaptureDeviceProperty(properties.exposurePriority)
 
     // Image
     lazy var brightness = NumberCaptureDeviceProperty(properties.brightness)
@@ -68,6 +69,8 @@ final class DeviceController: ObservableObject {
         if s.hueAuto != true, let hue = s.hue { send(p.hue, hue) }
         if let roll = s.roll { send(p.rollAbsolute, roll) }
 
+        if p.exposurePriority.isCapable, let lowLight = s.lowLight { p.exposurePriority.isEnabled = lowLight }
+
         if mode == .manual || mode == .shutterPriority { send(p.exposureTime, s.exposureTime) }
         if !s.whiteBalanceAuto { send(p.whiteBalance, s.whiteBalance) }
         if !s.focusAuto { send(p.focusAbsolute, s.focus) }
@@ -91,6 +94,7 @@ final class DeviceController: ObservableObject {
 
     private func refreshViews() {
         exposureMode.objectWillChange.send()
+        lowLight.objectWillChange.send()
         whiteBalanceAuto.objectWillChange.send()
         focusAuto.objectWillChange.send()
         hueAuto.objectWillChange.send()
@@ -125,7 +129,8 @@ final class DeviceController: ObservableObject {
                               focus: self.focusAbsolute.sliderValue,
                               hue: self.hue.sliderValue,
                               hueAuto: self.hueAuto.isEnabled,
-                              roll: self.rollAbsolute.sliderValue)
+                              roll: self.rollAbsolute.sliderValue,
+                              lowLight: self.lowLight.isEnabled)
     }
 
     /// True when the camera no longer holds the values last sent to it.

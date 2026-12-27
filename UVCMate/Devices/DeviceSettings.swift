@@ -29,4 +29,5 @@ struct DeviceSettings: Codable {
     var hue: Float? = nil
     var hueAuto: Bool? = nil
     var roll: Float? = nil
+    var lowLight: Bool? = nil
 }

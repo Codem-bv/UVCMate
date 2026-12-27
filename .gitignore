@@ -89,4 +89,8 @@ fastlane/test_output
 
 iOSInjectionProject/
 
+.DS_Storedist/
+
 .DS_Store
+dist/
+xcuserdata/

@@ -13,7 +13,7 @@ import SwiftUI
 class WindowManager: NSObject {
     static let shared = WindowManager()
 
-    private var popover: NSPopover?
+    private(set) var popover: NSPopover?
     private var isShowing: Bool = false
 
     func toggleShowWindow(from button: NSButton) {

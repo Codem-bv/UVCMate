@@ -13,6 +13,7 @@ struct ExposureView: View {
     @ObservedObject var exposureMode: BitmapCaptureDeviceProperty
     @ObservedObject var exposureTime: NumberCaptureDeviceProperty
     @ObservedObject var gain: NumberCaptureDeviceProperty
+    @ObservedObject var lowLight: BoolCaptureDeviceProperty
 
     var auto: Binding<Bool> {
         Binding(get: {
@@ -28,6 +29,7 @@ struct ExposureView: View {
         self.exposureTime = controller.exposureTime
         self.exposureMode = controller.exposureMode
         self.gain = controller.gain
+        self.lowLight = controller.lowLight
     }
 
     var body: some View {
@@ -37,6 +39,13 @@ struct ExposureView: View {
                        title: "Exposure",
                        imageName: "clock",
                        auto: auto)
+
+        if auto.wrappedValue && lowLight.isCapable {
+            SwiftUI.Toggle("Low-light compensation", isOn: $lowLight.isEnabled)
+                .toggleStyle(.checkbox)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .help("Lets the camera lower the frame rate to get a brighter picture")
+        }
 
         if !auto.wrappedValue && gain.isCapable {
             GenericControl(value: $gain.sliderValue,

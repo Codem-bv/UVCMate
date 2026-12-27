@@ -80,6 +80,12 @@ final class DevicesManager: ObservableObject {
         appliedProfiles[id] = name
     }
 
+    func renameApplied(_ oldName: String, to newName: String) {
+        for (id, name) in appliedProfiles where name == oldName {
+            appliedProfiles[id] = newName
+        }
+    }
+
     func remember(_ name: String?, for device: CaptureDevice) {
         if let id = device.avDevice?.uniqueID {
             appliedProfiles[id] = name

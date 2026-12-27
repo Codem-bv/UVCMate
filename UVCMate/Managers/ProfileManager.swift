@@ -34,6 +34,20 @@ final class ProfileManager: ObservableObject {
         saveProfiles()
     }
 
+    /// A name is free when it is not empty and no other profile uses it
+    func isAvailable(_ name: String) -> Bool {
+        return !name.isEmpty && !profiles.contains { $0.name == name }
+    }
+
+    func renameProfile(_ profile: Profile, to name: String) {
+        guard let index = profiles.firstIndex(of: profile), isAvailable(name) else {
+            return
+        }
+
+        profiles[index] = Profile(name: name, settings: profile.settings)
+        saveProfiles()
+    }
+
     func deleteProfile(_ profile: Profile) {
         guard let index = profiles.firstIndex(of: profile) else {
             return

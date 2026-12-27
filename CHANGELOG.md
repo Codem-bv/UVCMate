@@ -1,4 +1,11 @@
-# Changelog
+## 1.1.0 - 2026-12-27
+
+- New app icon, and a native webcam icon in the menu bar.
+- Save the current profile from the profile list; update and rename saved profiles.
+- Added Low-light compensation, saved with profiles.
+- Clearer profile list and more space between sections.
+
+## 1.0.0 - 2026-12-26
 
 Changes in **UVCMate** (Codem) compared to [itaybre/CameraController](https://github.com/itaybre/CameraController) at the point it was cloned. December 2026.
 

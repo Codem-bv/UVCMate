@@ -29,7 +29,7 @@ struct ContentView: View {
                 settingsView()
             }
 
-            footer()
+            footer().padding(.top, 10)
         }
         .font(.system(size: 13))
         .controlSize(.small)
@@ -42,7 +42,7 @@ struct ContentView: View {
     private func row(_ title: String, _ icon: String, _ section: Int) -> some View {
         MenuRow(title: title, icon: icon, section: section, selection: $currentSection)
         if currentSection == section {
-            settingsView()
+            settingsView().padding(.vertical, 8)
         }
     }
 

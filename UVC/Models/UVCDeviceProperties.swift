@@ -10,6 +10,7 @@ import Foundation
 
 public final class UVCDeviceProperties {
     public let exposureMode: UVCBitmapControl
+    public let exposurePriority: UVCBoolControl
     public let exposureTime: UVCIntControl
     public let focusAbsolute: UVCIntControl
     public let focusAuto: UVCBoolControl
@@ -36,6 +37,7 @@ public final class UVCDeviceProperties {
         let interfaceId = device.descriptor.interfaceID
 
         exposureMode = UVCBitmapControl(interface, 1, UVCCameraTerminal.aeMode, camerTerminalId, interfaceId)
+        exposurePriority = UVCBoolControl(interface, 1, UVCCameraTerminal.aePriority, camerTerminalId, interfaceId)
         exposureTime = UVCIntControl(interface, 4, UVCCameraTerminal.exposureTimeAbsolute, camerTerminalId, interfaceId)
         focusAbsolute = UVCIntControl(interface, 2, UVCCameraTerminal.focusAbsolute, camerTerminalId, interfaceId)
         focusAuto = UVCBoolControl(interface, 1, UVCCameraTerminal.focusAuto, camerTerminalId, interfaceId)
