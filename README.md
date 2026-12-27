@@ -18,19 +18,11 @@ Look your best on every video call. UVCMate puts your webcam's hidden controls o
 
 Because UVCMate changes settings on the camera itself, your look carries over to Zoom, Teams, Meet, FaceTime and other apps using that camera.
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<a href="docs/screenshots/imageadjustments.png"><img src="docs/screenshots/imageadjustments.png" width="100%" alt="UVCMate image adjustments"></a>
-</td>
-<td width="33%" valign="top">
-<a href="docs/screenshots/lenscontrols.png"><img src="docs/screenshots/lenscontrols.png" width="100%" alt="UVCMate lens controls"></a>
-</td>
-<td width="33%" valign="top">
-<a href="docs/screenshots/profiles.png"><img src="docs/screenshots/profiles.png" width="100%" alt="UVCMate profiles"></a>
-</td>
-</tr>
-</table>
+<p align="center">
+<a href="docs/screenshots/imageadjustments.png"><img src="docs/screenshots/imageadjustments.png" width="32%" alt="UVCMate image adjustments"></a>
+<a href="docs/screenshots/lenscontrols.png"><img src="docs/screenshots/lenscontrols.png" width="32%" alt="UVCMate lens controls"></a>
+<a href="docs/screenshots/profiles.png"><img src="docs/screenshots/profiles.png" width="32%" alt="UVCMate profiles"></a>
+</p>
 
 ## Perfect frame for your next call
 
