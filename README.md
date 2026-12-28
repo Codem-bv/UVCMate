@@ -8,6 +8,8 @@
 
 macOS 13+ · Free and open source · by **Codem**
 
+Author: Jan Coppens, Belgium
+
 [**Download the latest release**](https://github.com/Codem-bv/UVCMate/releases/latest)
 
 </div>
@@ -78,7 +80,7 @@ Select your team under **Signing & Capabilities**, then press **⌘R**.
 
 ## Credits and license
 
-Made by **Codem**.
+Made by **Codem**. Author: Jan Coppens, Belgium.
 
 Based on [CameraController](https://github.com/itaybre/CameraController) by Itay Brenner and contributors, and modified by Codem in December 2026. See the [changelog](CHANGELOG.md).
 
