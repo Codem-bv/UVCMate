@@ -26,7 +26,7 @@ Your webcam's default settings don't always deliver the best image. The framing 
 
 UVCMate gives you control over your webcam's image, allowing you to adjust framing, exposure and other camera settings to get the result you want.
 
-Here's an example of the difference: the same webcam before and after applying adjustments with UVCMate.
+Here's an example of the difference:
 
 | Before UVCMate | After UVCMate |
 |---|---|
@@ -36,7 +36,7 @@ Here's an example of the difference: the same webcam before and after applying a
 *Example images illustrating how webcam framing and image appearance can be improved using UVCMate. Results depend on your webcam and the adjustments you apply.*
 
 
-## Perfect frame for your next call
+## How to get a perfect frame for your next call
 
 1. Click the UVCMate icon in the menu bar to see a live preview.
 2. Open **Lens Controls** and zoom, pan and tilt until you're centred.
