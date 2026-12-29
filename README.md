@@ -20,11 +20,21 @@ Look your best on every video call. UVCMate puts your webcam's hidden controls o
 
 Because UVCMate changes settings on the camera itself, your look carries over to Zoom, Teams, Meet, FaceTime and other apps using that camera.
 
-<p align="center">
-<a href="docs/screenshots/imageadjustments.png"><img src="docs/screenshots/imageadjustments.png" width="32%" alt="UVCMate image adjustments"></a>
-<a href="docs/screenshots/lenscontrols.png"><img src="docs/screenshots/lenscontrols.png" width="32%" alt="UVCMate lens controls"></a>
-<a href="docs/screenshots/profiles.png"><img src="docs/screenshots/profiles.png" width="32%" alt="UVCMate profiles"></a>
-</p>
+## See the difference
+
+Your webcam's default settings don't always deliver the best image. The framing might be too wide, your face might appear too small, or the exposure and lighting might not be ideal.
+
+UVCMate gives you control over your webcam's image, allowing you to adjust framing, exposure and other camera settings to get the result you want.
+
+Here's an example of the difference: the same webcam before and after applying adjustments with UVCMate.
+
+| Before UVCMate | After UVCMate |
+|---|---|
+| ![Webcam before applying UVCMate](docs/photos/webcam-before.png) | ![Webcam after applying UVCMate](docs/photos/webcam-after.png) |
+| The webcam's original view, using its default framing and image settings. | A closer, better-framed view after adjusting the webcam with UVCMate. |
+
+*Example images illustrating how webcam framing and image appearance can be improved using UVCMate. Results depend on your webcam and the adjustments you apply.*
+
 
 ## Perfect frame for your next call
 
@@ -46,6 +56,12 @@ Because UVCMate changes settings on the camera itself, your look carries over to
 - **No in-app updater**, and settings are stored on your Mac
 
 Available controls depend on what your camera supports.
+
+<p align="center">
+<a href="docs/screenshots/imageadjustments.png"><img src="docs/screenshots/imageadjustments.png" width="32%" alt="UVCMate image adjustments"></a>
+<a href="docs/screenshots/lenscontrols.png"><img src="docs/screenshots/lenscontrols.png" width="32%" alt="UVCMate lens controls"></a>
+<a href="docs/screenshots/profiles.png"><img src="docs/screenshots/profiles.png" width="32%" alt="UVCMate profiles"></a>
+</p>
 
 ## Compatibility
 
@@ -77,6 +93,14 @@ open UVCMate.xcodeproj
 ```
 
 Select your team under **Signing & Capabilities**, then press **⌘R**.
+
+## Feedback and contact
+
+Have a question, feedback or an idea for a new feature?
+
+We'd love to hear from you!
+
+**Email:** [UVCMate@codem.be](mailto:UVCMate@codem.be)
 
 ## Credits and license
 
