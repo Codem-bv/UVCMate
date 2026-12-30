@@ -170,6 +170,7 @@ final class DeviceController: ObservableObject {
                              focus: Float(p.focusAbsolute.defaultValue),
                              hue: Float(p.hue.defaultValue),
                              hueAuto: p.hueAuto.defaultValue,
-                             roll: Float(p.rollAbsolute.defaultValue)))
+                             roll: Float(p.rollAbsolute.defaultValue),
+                             lowLight: p.exposurePriority.defaultValue))
     }
 }
