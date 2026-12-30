@@ -1,3 +1,7 @@
+## 1.1.1 - 2026-12-30
+
+- Camera Default now resets Low-light compensation: the camera's default, or off if it reports none.
+
 ## 1.1.0 - 2026-12-27
 
 - New app icon, and a native webcam icon in the menu bar.
