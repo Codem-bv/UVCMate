@@ -1,3 +1,8 @@
+## 1.1.2 - 2026-12-31
+
+- The download is now an optimised release build, without debugging access or build paths.
+- Restored support for macOS 13.
+
 ## 1.1.1 - 2026-12-30
 
 - Camera Default now resets Low-light compensation: the camera's default, or off if it reports none.

@@ -20,14 +20,32 @@ else
     SIGNING=(CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO)
 fi
 
-xcodebuild -project UVCMate.xcodeproj -scheme UVCMate -configuration Release \
+# Build a copy outside the home folder, so no username ends up in the app
+rsync -a --exclude .git --exclude dist --exclude .DS_Store --exclude xcuserdata ./ "$WORK/src/"
+
+xcodebuild -project "$WORK/src/UVCMate.xcodeproj" -scheme UVCMate -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath "$WORK/build" \
     ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_STYLE=Manual "${SIGNING[@]}" \
+    ENABLE_DEBUG_DYLIB=NO CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+    DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES \
+    OTHER_SWIFT_FLAGS="\$(inherited) -file-prefix-map $PWD=." \
     clean build > "$OUT/build.log" 2>&1 || { grep -E "error:" "$OUT/build.log" | head -20; exit 1; }
 
 APP="$WORK/build/Build/Products/Release/UVCMate.app"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")"
+# Remove debugging symbols, which hold source paths, then sign again from the inside out
+strip -S "$APP/Contents/Frameworks/UVC.framework/Versions/A/UVC" "$APP/Contents/MacOS/UVCMate"
+codesign --force --sign "${SIGN_ID:--}" --preserve-metadata=entitlements,flags \
+    ${SIGN_ID:+--timestamp} "$APP/Contents/Frameworks/UVC.framework"
+codesign --force --sign "${SIGN_ID:--}" --preserve-metadata=entitlements,flags \
+    ${SIGN_ID:+--timestamp} "$APP"
 codesign --verify --deep --strict "$APP"
+
+# Refuse to package a test build or one that reveals the home folder
+fail() { echo "Not packaged: $1"; exit 1; }
+[ -z "$(find "$APP" -name '*.debug.dylib')" ] || fail "this is a debug build"
+! grep -rqa "$HOME" "$APP" || fail "the app contains $HOME"
+if codesign -d --entitlements - "$APP" 2>/dev/null | grep -q get-task-allow; then fail "debugging is allowed"; fi
 
 mkdir "$WORK/dmg"
 ditto "$APP" "$WORK/dmg/UVCMate.app"

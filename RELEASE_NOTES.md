@@ -1,5 +1,8 @@
 UVCMate is a macOS menu bar app to control UVC webcam settings. It is a modified version of [CameraController](https://github.com/itaybre/CameraController) by Itay Brenner and contributors, licensed under GPL-3.0.
 
+## New in 1.1.2
+- Optimised release build, and macOS 13 is supported again.
+
 ## New in 1.1.1
 - Bugfixes.
 
