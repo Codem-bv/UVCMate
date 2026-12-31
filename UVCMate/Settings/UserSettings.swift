@@ -30,18 +30,6 @@ final class UserSettings: ObservableObject {
         }
     }
 
-    @Published var readRate: RefreshSettingsRate {
-        didSet {
-            UserDefaults.standard.set(readRate.rawValue, forKey: "readRate")
-        }
-    }
-
-    @Published var writeRate: RefreshSettingsRate {
-        didSet {
-            UserDefaults.standard.set(writeRate.rawValue, forKey: "writeRate")
-        }
-    }
-
     @Published var lastSelectedDevice: String? {
         didSet {
             UserDefaults.standard.set(lastSelectedDevice, forKey: "lastDevice")
@@ -82,8 +70,6 @@ final class UserSettings: ObservableObject {
 
     private init() {
         openAtLogin = SMAppService.mainApp.status == .enabled
-        readRate = RefreshSettingsRate(rawValue: UserDefaults.standard.double(forKey: "readRate")) ?? .disabled
-        writeRate = RefreshSettingsRate(rawValue: UserDefaults.standard.double(forKey: "writeRate")) ?? .disabled
         lastSelectedDevice = UserDefaults.standard.string(forKey: "lastDevice")
         cameraPreviewSize = PreviewSizeSettings(
             rawValue: UserDefaults.standard.double(forKey: "cameraPreviewSize")

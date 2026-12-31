@@ -70,7 +70,6 @@ struct ProfileRow: View {
             return
         }
         ProfileManager.shared.saveProfile(profile.name, controller.getSettings())
-        DevicesManager.shared.remember(profile.name, for: device)
     }
 
     private func rename(_ profile: Profile, to name: String) {
@@ -80,7 +79,6 @@ struct ProfileRow: View {
         }
         let isStartup = UserSettings.shared.startupProfileName == profile.name
         ProfileManager.shared.renameProfile(profile, to: name)
-        DevicesManager.shared.renameApplied(profile.name, to: name)
         if isStartup {
             UserSettings.shared.startupProfileName = name
         }
@@ -92,10 +90,9 @@ struct ProfileRow: View {
         }
 
         if let profile = profile {
-            DevicesManager.shared.apply(profile.settings, named: profile.name, to: device)
+            device.controller?.set(profile.settings)
         } else {
             device.controller?.resetDefault()
-            DevicesManager.shared.remember(nil, for: device)
         }
     }
 

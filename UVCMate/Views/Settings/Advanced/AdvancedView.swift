@@ -14,14 +14,6 @@ struct AdvancedView: View {
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(spacing: Constants.Style.spacing) {
-                if controller.powerLineFrequency.isCapable {
-                    PowerLineView(controller: controller)
-                }
-
-                if controller.backlightCompensation.isCapable {
-                    BacklightView(controller: controller)
-                }
-
                 if controller.zoomAbsolute.isCapable {
                     ZoomView(controller: controller)
                 }

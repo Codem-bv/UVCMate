@@ -39,12 +39,12 @@ struct ProfilesView: View {
                         .frame(width: PopUp<String?>.width)
                 }
                 .padding(.top, Constants.Style.spacing)
-
-                SettingRow(title: "Keep profile applied") {
-                    Toggle(isOn: $settings.keepProfileApplied)
-                }
-                .help("Reapply the last applied profile after sleep, replugging or a camera reset")
             }
+
+            SettingRow(title: "Keep settings applied") {
+                Toggle(isOn: $settings.keepProfileApplied)
+            }
+            .help("Restores your latest settings after sleep, replugging or a camera reset")
 
         }
         .frame(maxHeight: 300)
@@ -84,7 +84,6 @@ struct NewProfileRow: View {
 
         withAnimation {
             ProfileManager.shared.saveProfile(name, controller.getSettings())
-            DevicesManager.shared.remember(name, for: device)
         }
     }
 }

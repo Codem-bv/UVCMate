@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import Combine
 import AVFoundation
 
 struct ContentView: View {
@@ -21,12 +22,22 @@ struct ContentView: View {
 
             VStack(spacing: 0) {
                 row("Image Adjustments", "slider.horizontal.3", 0)
-                row("Lens Controls", "camera.aperture", 1)
+                row("Lens & Framing", "camera.aperture", 1)
                 row("Profiles", "bookmark", 2)
             }
 
             if currentSection == 3 {
-                settingsView()
+                // A panel of its own, set apart from the camera sections above
+                VStack(spacing: Constants.Style.spacing) {
+                    SectionTitle(title: "Settings",
+                                 image: Image(systemName: "gearshape"))
+                    Divider()
+                    settingsView()
+                }
+                .padding(10)
+                .background(Color.primary.opacity(0.06))
+                .outlined()
+                .padding(.top, 14)
             }
 
             footer().padding(.top, 10)
@@ -36,7 +47,13 @@ struct ContentView: View {
         .frame(width: contentWidth)
         .padding(Constants.Style.margin)
         .fixedSize()
+        // Runs only while the popup is open, because closing it releases this view
+        .onReceive(refresh) { _ in
+            manager.selectedDevice?.readAutoValues()
+        }
     }
+
+    private let refresh = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     @ViewBuilder
     private func row(_ title: String, _ icon: String, _ section: Int) -> some View {
@@ -68,7 +85,7 @@ struct ContentView: View {
 
             Spacer()
 
-            footerButton("Settings", "gearshape") {
+            footerButton("Settings", "gearshape", active: currentSection == 3) {
                 currentSection = currentSection == 3 ? nil : 3
             }
             footerButton("Quit UVCMate", "power") {
@@ -77,12 +94,13 @@ struct ContentView: View {
         }
     }
 
-    private func footerButton(_ title: String, _ icon: String, action: @escaping () -> Void) -> some View {
+    private func footerButton(_ title: String, _ icon: String, active: Bool = false,
+                              action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
                 .frame(width: 16, height: 16)
         }
-        .buttonStyle(.bordered)
+        .filled(active)
         .controlSize(.large)
         .roundedShape(circle: true)
         .help(title)
@@ -137,6 +155,16 @@ struct ContentView: View {
 }
 
 private extension View {
+    /// Fills the button blue while what it opens is showing
+    @ViewBuilder
+    func filled(_ active: Bool) -> some View {
+        if active {
+            buttonStyle(.borderedProminent).tint(.blue)
+        } else {
+            buttonStyle(.bordered)
+        }
+    }
+
     /// Circle and capsule button shapes need macOS 14, older versions keep the default
     @ViewBuilder
     func roundedShape(circle: Bool) -> some View {

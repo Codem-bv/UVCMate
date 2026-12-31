@@ -18,6 +18,14 @@ struct BasicSettings: View {
                     ExposureView(controller: controller)
                 }
 
+                if controller.backlightCompensation.isCapable {
+                    BacklightView(controller: controller)
+                }
+
+                if controller.powerLineFrequency.isCapable {
+                    PowerLineView(controller: controller)
+                }
+
                 if controller.brightness.isCapable {
                     BrightnessView(controller: controller)
                 }
@@ -43,6 +51,6 @@ struct BasicSettings: View {
                 }
             }
         }
-        .frame(maxHeight: 300)
+        .frame(maxHeight: 380)
     }
 }

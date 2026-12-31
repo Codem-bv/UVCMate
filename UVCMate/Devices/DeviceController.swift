@@ -106,10 +106,6 @@ final class DeviceController: ObservableObject {
         panTiltAbsolute.objectWillChange.send()
     }
 
-    func writeValues() {
-        apply(getSettings())
-    }
-
     func getSettings() -> DeviceSettings {
         return DeviceSettings(exposureMode: self.exposureMode.selected.rawValue,
                               exposureTime: self.exposureTime.sliderValue,
@@ -136,8 +132,11 @@ final class DeviceController: ObservableObject {
     /// True when the camera no longer holds the values last sent to it.
     /// Only values the camera never changes by itself are compared.
     func settingsWereLost() -> Bool {
-        let controls = [properties.brightness, properties.contrast, properties.saturation,
+        var controls = [properties.brightness, properties.contrast, properties.saturation,
                         properties.sharpness, properties.zoomAbsolute]
+        if exposureMode.selected == .manual { controls.append(properties.exposureTime) }
+        if !whiteBalanceAuto.isEnabled { controls.append(properties.whiteBalance) }
+        if !focusAuto.isEnabled { controls.append(properties.focusAbsolute) }
         return controls.contains { control in
             guard control.isCapable else { return false }
             let expected = control.current

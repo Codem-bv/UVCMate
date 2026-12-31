@@ -39,7 +39,7 @@ Here's an example of the difference:
 ## How to get a perfect frame for your next call
 
 1. Click the UVCMate icon in the menu bar to see a live preview.
-2. Open **Lens Controls** and zoom, pan and tilt until you're centred.
+2. Open **Lens & Framing** and zoom, pan and tilt until you're centred.
 3. Open **Image Adjustments** to set exposure, white balance and colour.
 4. Open **Profiles** and choose **Save Current Profile…**, for example "Meetings".
 
@@ -59,7 +59,7 @@ Available controls depend on what your camera supports.
 
 <p align="center">
 <a href="docs/screenshots/imageadjustments.png"><img src="docs/screenshots/imageadjustments.png" width="32%" alt="UVCMate image adjustments"></a>
-<a href="docs/screenshots/lenscontrols.png"><img src="docs/screenshots/lenscontrols.png" width="32%" alt="UVCMate lens controls"></a>
+<a href="docs/screenshots/lenscontrols.png"><img src="docs/screenshots/lenscontrols.png" width="32%" alt="UVCMate lens and framing"></a>
 <a href="docs/screenshots/profiles.png"><img src="docs/screenshots/profiles.png" width="32%" alt="UVCMate profiles"></a>
 </p>
 

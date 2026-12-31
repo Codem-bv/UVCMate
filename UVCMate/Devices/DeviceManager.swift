@@ -14,13 +14,11 @@ import Cocoa
 final class DevicesManager: ObservableObject {
     static let shared = DevicesManager()
 
-    private let deviceMonitor = DeviceMonitor()
-
     private var isMonitoring = false
     private var lossCheckTimer: Timer?
 
-    /// Profile name last applied to each camera, keyed by camera ID
-    @Published private(set) var appliedProfiles: [String: String] = [:]
+    /// Settings each camera had before sleep or unplugging, keyed by camera ID
+    private var settingsToRestore: [String: DeviceSettings] = [:]
 
     @Published var devices: [CaptureDevice] = []
 
@@ -29,7 +27,6 @@ final class DevicesManager: ObservableObject {
             if newValue != nil && selectedDevice != newValue {
                 UserSettings.shared.lastSelectedDevice = newValue?.avDevice?.uniqueID
             }
-            deviceMonitor.updateDevice(newValue)
         }
     }
 
@@ -53,8 +50,6 @@ final class DevicesManager: ObservableObject {
             }
         }
         selectedDevice = selectedDevice ?? devices.first { $0.controller != nil }
-        // Property observers do not run inside init, so tell the sync timers here
-        deviceMonitor.updateDevice(selectedDevice)
     }
 
     /// Applies the chosen profile to every supported camera.
@@ -66,66 +61,64 @@ final class DevicesManager: ObservableObject {
                       let settings = ProfileManager.shared.profiles.first(where: { $0.name == name })?.settings else {
                     return
                 }
-                self?.devices.forEach { self?.apply(settings, named: name, to: $0) }
+                self?.devices.forEach { $0.controller?.set(settings) }
             }
         }
     }
 
-    /// Applies settings and remembers the profile. A nil name forgets it.
-    func apply(_ settings: DeviceSettings, named name: String?, to device: CaptureDevice) {
-        guard let id = device.avDevice?.uniqueID, let controller = device.controller else {
+    /// Remembers the current settings, including changes made since a profile was applied.
+    /// Keeps an earlier copy that is still waiting to be restored.
+    private func rememberSettings(of device: CaptureDevice) {
+        guard let id = device.avDevice?.uniqueID, let controller = device.controller,
+              settingsToRestore[id] == nil else {
             return
         }
-        controller.set(settings)
-        appliedProfiles[id] = name
-    }
-
-    func renameApplied(_ oldName: String, to newName: String) {
-        for (id, name) in appliedProfiles where name == oldName {
-            appliedProfiles[id] = newName
-        }
-    }
-
-    func remember(_ name: String?, for device: CaptureDevice) {
-        if let id = device.avDevice?.uniqueID {
-            appliedProfiles[id] = name
-        }
-    }
-
-    private func reapply(to device: CaptureDevice) {
-        guard UserSettings.shared.keepProfileApplied,
-              let id = device.avDevice?.uniqueID,
-              let name = appliedProfiles[id],
-              let settings = ProfileManager.shared.profiles.first(where: { $0.name == name })?.settings else {
-            return
-        }
-        device.controller?.set(settings)
+        settingsToRestore[id] = controller.getSettings()
     }
 
     /// Cameras need a moment after waking or connecting, so try twice
-    private func reapplyLater(_ cameraID: String? = nil) {
-        for delay in [2.0, 6.0] {
+    private func restoreLater(_ cameraID: String? = nil) {
+        for (delay, isLast) in [(2.0, false), (6.0, true)] {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
-                guard let self = self else { return }
-                for device in self.devices where cameraID == nil || device.avDevice?.uniqueID == cameraID {
-                    self.reapply(to: device)
-                }
+                self?.restoreSettings(cameraID, isLast: isLast)
+            }
+        }
+    }
+
+    private func restoreSettings(_ cameraID: String?, isLast: Bool) {
+        for device in devices {
+            guard let id = device.avDevice?.uniqueID, cameraID == nil || id == cameraID,
+                  let settings = settingsToRestore[id] else {
+                continue
+            }
+            if UserSettings.shared.keepProfileApplied {
+                device.controller?.set(settings)
+            }
+            if isLast {
+                settingsToRestore[id] = nil
             }
         }
     }
 
     @objc
+    private func willSleep() {
+        devices.forEach(rememberSettings)
+    }
+
+    @objc
     private func didWake() {
-        reapplyLater()
+        restoreLater()
     }
 
     /// Catches resets that come without a notification
     private func checkForLostSettings() {
         guard UserSettings.shared.keepProfileApplied else { return }
         for device in devices {
-            if let id = device.avDevice?.uniqueID, appliedProfiles[id] != nil,
-               device.controller?.settingsWereLost() == true {
-                reapply(to: device)
+            guard let controller = device.controller else { continue }
+            // Taken first, because the check replaces cached values with the camera's
+            let current = controller.getSettings()
+            if controller.settingsWereLost() {
+                controller.set(current)
             }
         }
     }
@@ -134,6 +127,10 @@ final class DevicesManager: ObservableObject {
         guard !isMonitoring else { return }
         isMonitoring = true
 
+        for name in [NSWorkspace.willSleepNotification, NSWorkspace.screensDidSleepNotification] {
+            NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(willSleep),
+                                                              name: name, object: nil)
+        }
         for name in [NSWorkspace.didWakeNotification, NSWorkspace.screensDidWakeNotification] {
             NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(didWake),
                                                               name: name, object: nil)
@@ -173,7 +170,7 @@ final class DevicesManager: ObservableObject {
         if isPreferred || (selectedDevice == nil && added.controller != nil) {
             selectedDevice = added
         }
-        reapplyLater(device.uniqueID)
+        restoreLater(device.uniqueID)
     }
 
     @objc
@@ -192,6 +189,7 @@ final class DevicesManager: ObservableObject {
             return
         }
 
+        rememberSettings(of: devices[index])
         devices.remove(at: index)
         if device.uniqueID == selectedDevice?.avDevice?.uniqueID {
             // Keeps lastSelectedDevice, so the camera is selected again when it returns

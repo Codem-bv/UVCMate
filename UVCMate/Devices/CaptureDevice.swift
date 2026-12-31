@@ -32,21 +32,21 @@ final class CaptureDevice: Hashable, ObservableObject {
         hasher.combine(avDevice)
     }
 
-    func readValuesFromDevice() {
+    /// Updates the values the camera changes by itself while in auto mode
+    func readAutoValues() {
         guard let controller = controller else {
             return
         }
 
-        controller.exposureTime.update()
-        controller.whiteBalance.update()
-        controller.focusAbsolute.update()
-    }
-
-    func writeValuesToDevice() {
-        guard let controller = controller else {
-            return
+        let mode = controller.exposureMode.selected
+        if controller.exposureTime.isCapable && mode != .manual && mode != .shutterPriority {
+            controller.exposureTime.update()
         }
-
-        controller.writeValues()
+        if controller.whiteBalance.isCapable && controller.whiteBalanceAuto.isEnabled {
+            controller.whiteBalance.update()
+        }
+        if controller.focusAbsolute.isCapable && controller.focusAuto.isEnabled {
+            controller.focusAbsolute.update()
+        }
     }
 }

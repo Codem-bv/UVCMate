@@ -1,3 +1,12 @@
+## 1.1.3 - 2026-12-31
+
+- Settings open in a separate panel, with the app version and copyright. The cog turns blue while it is open.
+- Renamed Lens Controls to Lens & Framing.
+- Moved Backlight Compensation and Antibanding, now called Anti-Flicker, to Image Adjustments.
+- Low-Light Compensation is now a switch, like Backlight Compensation.
+- Removed the Camera sync options. Values set by Auto now update while the popup is open.
+- Keep profile applied is now Keep settings applied. It restores your latest settings, including changes made after applying a profile, and also detects resets of manual exposure, white balance and focus.
+
 ## 1.1.2 - 2026-12-31
 
 - The download is now an optimised release build, without debugging access or build paths.

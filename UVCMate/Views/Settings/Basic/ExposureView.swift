@@ -41,10 +41,13 @@ struct ExposureView: View {
                        auto: auto)
 
         if auto.wrappedValue && lowLight.isCapable {
-            SwiftUI.Toggle("Low-light compensation", isOn: $lowLight.isEnabled)
-                .toggleStyle(.checkbox)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .help("Lets the camera lower the frame rate to get a brighter picture")
+            SectionView {
+                SectionTitle(title: "Low-Light Compensation",
+                             image: Image(systemName: "moon.stars")) {
+                    Toggle(isOn: $lowLight.isEnabled)
+                }
+            }
+            .help("Lets the camera lower the frame rate to get a brighter picture")
         }
 
         if !auto.wrappedValue && gain.isCapable {
