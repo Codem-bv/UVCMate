@@ -1,5 +1,9 @@
 UVCMate is a macOS menu bar app to control UVC webcam settings. It is a modified version of [CameraController](https://github.com/itaybre/CameraController) by Itay Brenner and contributors, licensed under GPL-3.0.
 
+## New in 1.1.4
+- Turning Auto off for White Balance now starts from the camera's neutral default. Before, some cameras jumped back to an old value, which could turn the picture blue or orange.
+- Clarified: Auto values only update in the popup if the camera reports them.
+
 ## New in 1.1.3
 - Settings open in a separate panel, with the app version and copyright. The cog turns blue while it is open.
 - Renamed Lens Controls to Lens & Framing.

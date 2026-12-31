@@ -11,8 +11,15 @@ import SwiftUI
 struct WhiteBalanceView: View {
     @ObservedObject var whiteBalanceAuto: BoolCaptureDeviceProperty
     @ObservedObject var whiteBalance: NumberCaptureDeviceProperty
+    private let controller: DeviceController
+
+    private var auto: Binding<Bool> {
+        Binding(get: { whiteBalanceAuto.isEnabled },
+                set: { controller.setWhiteBalanceAuto($0) })
+    }
 
     init(controller: DeviceController) {
+        self.controller = controller
         self.whiteBalanceAuto = controller.whiteBalanceAuto
         self.whiteBalance = controller.whiteBalance
     }
@@ -23,6 +30,6 @@ struct WhiteBalanceView: View {
                        range: whiteBalance.minimum...whiteBalance.maximum,
                        title: "White Balance",
                        imageName: "slider.horizontal.3",
-                       auto: $whiteBalanceAuto.isEnabled)
+                       auto: auto)
     }
 }

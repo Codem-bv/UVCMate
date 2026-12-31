@@ -29,6 +29,11 @@ final class NumberCaptureDeviceProperty: ObservableObject {
     let minimum: Float
     let maximum: Float
     let resolution: Float
+    let defaultValue: Float
+
+    /// True once a reading has changed by itself. Many cameras never report the value
+    /// they use in auto mode, and keep returning the last one set by hand.
+    private(set) var isReportedInAuto = false
 
     init(_ control: UVCIntControl) {
         self.control = control
@@ -36,11 +41,16 @@ final class NumberCaptureDeviceProperty: ObservableObject {
         minimum = Float(control.minimum)
         maximum = Float(control.maximum)
         resolution = Float(control.resolution)
+        defaultValue = Float(control.defaultValue)
     }
 
     /// Reads the value from the camera
     func update() {
+        let previous = control.current
         control.refresh()
+        if control.current != previous {
+            isReportedInAuto = true
+        }
         objectWillChange.send()
     }
 }

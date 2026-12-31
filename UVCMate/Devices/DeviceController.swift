@@ -145,6 +145,18 @@ final class DeviceController: ObservableObject {
         }
     }
 
+    /// Turning auto off makes the camera return to the last value set by hand, however old.
+    /// Starts from its neutral default instead, unless it reports the value auto was using.
+    func setWhiteBalanceAuto(_ isAuto: Bool) {
+        whiteBalanceAuto.isEnabled = isAuto
+
+        let neutral = whiteBalance.defaultValue
+        if !isAuto && !whiteBalanceAuto.isEnabled && !whiteBalance.isReportedInAuto
+            && neutral >= whiteBalance.minimum && neutral <= whiteBalance.maximum {
+            whiteBalance.sliderValue = neutral
+        }
+    }
+
     func set(_ deviceSettings: DeviceSettings) {
         apply(deviceSettings)
     }
